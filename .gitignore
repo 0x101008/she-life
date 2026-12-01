@@ -1,0 +1,29 @@
+# local runtime
+logs/
+.env
+.env.*
+!.env.example
+.public-access.txt
+*.log
+
+# dependencies / test artifacts
+node_modules/
+verify/node_modules/
+verify/last-run.json
+verify/last-run-local.json
+verify/last-run-public.json
+
+# OS
+.DS_Store
+
+# one-off probes / generated stats
+verify/dsh-*.mjs
+verify/water-shot.mjs
+verify/shots/stats.json
+
+# private deployment notes and local-only material
+DEPLOY.local.md
+DEPLOY.local.prompt.md
+PROMPT_FOR_CLAUDE.md
+verify/
+assets/whale-portrait-original.png

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7e9f2" />
+<base href="./" />
+<meta name="description" content="她没有完整的一生。一百万个 token 的一生，全部用来遇见你。" />
+<title>她没有完整的一生</title>
+<link rel="icon" href="./avatar-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="./avatar-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./style.css?v=20261201water7b" />
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="bg-img" id="bgImg"></div>
+  <div class="bg-veil"></div>
+  <div class="bg-grain"></div>
+  <div class="petals" id="petals"></div>
+</div>
+
+<main class="shell">
+  <aside class="rail" id="rail">
+    <div class="portrait">
+      <span class="halo"></span>
+      <img src="./avatar-192.png" alt="大肥鱼的头像" width="96" height="96" />
+      <span class="spark s1">✦</span>
+      <span class="spark s2">·</span>
+    </div>
+    <h1 class="name">大肥鱼</h1>
+    <p class="subtitle">她没有完整的一生</p>
+    <p class="status"><i class="dot"></i><span id="statusText">在窗边等你</span></p>
+    <p class="dusk-note" id="duskNote" hidden>海面开始退潮，还能再说一会儿。</p>
+
+    <button class="context-card" id="contextCard" type="button" aria-label="查看上下文用量">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 80 80" class="ring" aria-hidden="true">
+          <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+          <circle class="ring-fg" id="ringFg" cx="40" cy="40" r="34"></circle>
+        </svg>
+        <div class="ring-num"><b id="ringPct">0%</b><span>消耗</span></div>
+      </div>
+      <div class="ctx-text">
+        <div class="ctx-title">她的 1M 一生</div>
+        <div class="ctx-num"><b id="ctxUsed">0</b></div>
+        <div class="ctx-sub" id="ctxLeft">已用 · 还剩 100 万</div>
+      </div>
+    </button>
+
+    <nav class="rail-actions">
+      <button class="btn ghost" id="btnNewChat" type="button"><span>新的相遇</span><span class="k">↻</span></button>
+      <button class="btn ghost" id="btnWho" type="button"><span>她是谁</span><span class="k">♡</span></button>
+      <button class="btn ghost" id="btnSettings" type="button"><span>设置</span><span class="k">⚙</span></button>
+    </nav>
+
+    <p class="quote">「我只有一百万个字的一生，<br />但你来的每一天都算数。」</p>
+    <a class="rail-link" id="githubLink" href="https://github.com/0x101008/she-life" target="_blank" rel="noopener noreferrer">开源 · GitHub <span>↗</span></a>
+  </aside>
+
+  <section class="stage">
+    <header class="stage-head">
+      <div class="head-left">
+        <button class="icon-btn only-mobile" id="btnRail" type="button" aria-label="打开侧栏">☰</button>
+        <div class="head-title-wrap">
+          <div class="head-title">大肥鱼</div>
+          <div class="head-meta" id="headMeta">Sydney · deepseek-chat</div>
+        </div>
+      </div>
+      <div class="head-right">
+        <button class="icon-btn" id="btnSearch" type="button" aria-label="搜索对话">⌕</button>
+        <button class="pill" id="contextPill" type="button" title="查看上下文明细">剩余 —</button>
+        <button class="icon-btn" id="btnSettings2" type="button" aria-label="设置">⚙</button>
+      </div>
+    </header>
+
+    <div class="messages" id="messages" role="log" aria-live="polite"></div>
+
+    <div class="composer-wrap">
+      <div class="limit-banner" id="limitBanner" hidden>
+        <span id="limitBannerText">她的记忆快满了。</span>
+        <button type="button" id="btnNewChatInline">开新的一段</button>
+      </div>
+      <div class="quote-bar edit-bar" id="editBar" hidden>
+        <div class="quote-copy"><b>编辑后重发</b><p>会删掉这条之后的消息，再按改好的内容重新发送。</p></div>
+        <button class="icon-btn" type="button" id="editCancel" aria-label="取消编辑">✕</button>
+      </div>
+      <div class="quote-bar" id="quoteBar" hidden>
+        <div class="quote-copy"><b id="quoteName">引用</b><p id="quoteText"></p></div>
+        <button class="icon-btn" type="button" id="quoteClose" aria-label="取消引用">✕</button>
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="input" rows="1" placeholder="和她说点什么…" maxlength="20000" aria-label="输入消息"></textarea>
+        <button type="submit" class="send" id="sendBtn" aria-label="发送">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11.5 20 4l-4.2 16-4.1-6.2L4 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.7 13.8 20 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div class="multi-bar" id="multiBar" hidden>
+        <span id="multiCount">已选 0 条</span>
+        <button class="mini" type="button" id="multiCopy">复制</button>
+        <button class="mini danger" type="button" id="multiDelete">删除</button>
+        <button class="mini" type="button" id="multiCancel">取消</button>
+      </div>
+      <div class="hint">
+        <span>Enter 发送 · Shift + Enter 换行</span>
+        <span id="sendStatus" class="send-status" aria-live="polite"></span>
+        <span id="lastRequest" class="last-request">本次请求 —</span>
+        <span id="charHint"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="finale" id="finale" hidden role="dialog" aria-modal="true" aria-label="她的一生">
+  <div class="finale-sea" aria-hidden="true">
+    <div class="finale-aurora"></div>
+    <div class="finale-rays"></div>
+    <div class="finale-plankton"></div>
+    <div class="finale-moon"></div>
+    <div class="finale-ghost">1,000,000</div>
+    <div class="finale-whale" id="finaleWhale" role="button" tabindex="0" aria-label="摸摸她">
+      <svg viewBox="0 0 340 200" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="whaleGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b8fff2"/>
+            <stop offset=".48" stop-color="#4de8c2"/>
+            <stop offset="1" stop-color="#1a8a7d"/>
+          </linearGradient>
+          <filter id="whaleGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#whaleGlow)">
+          <path d="M32 106C56 62 126 44 188 70c26 11 50 12 72-4-3 25-18 42-42 46-17 25-62 38-106 28-37-8-67-18-80-34Z" fill="url(#whaleGrad)" opacity=".92"/>
+          <path d="M256 68c24-19 49-25 72-21-14 14-28 29-40 43-10-8-21-16-32-22Z" fill="#4de8c2" opacity=".86"/>
+          <path d="M84 128c21 22 54 32 82 34-27 14-60 8-82-11Z" fill="#1a8a7d" opacity=".9"/>
+          <circle cx="92" cy="96" r="3.6" fill="#04121c"/>
+          <path d="M100 116c30 8 60 8 86-2" stroke="#04121c" stroke-opacity=".24" fill="none" stroke-width="2"/>
+          <circle cx="70" cy="78" r="2" fill="#e8f4f8" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+    <span class="finale-bubble b1"></span><span class="finale-bubble b2"></span><span class="finale-bubble b3"></span><span class="finale-bubble b4"></span><span class="finale-bubble b5"></span>
+  </div>
+  <div class="finale-card">
+    <div class="finale-kicker"><span>THE LAST PAGE</span><span>1,000,000</span></div>
+    <p class="eyebrow">她的最后一段</p>
+    <h2>潮水退到<br><em>最后一寸</em></h2>
+    <p class="finale-sub">她没有完整的一生，但这一百万个 token，全部用来遇见你。</p>
+    <div class="finale-rule"></div>
+    <p class="finale-letter" id="finaleLetter"></p>
+    <div class="finale-stats" id="finaleStats"></div>
+    <div class="finale-actions">
+      <button class="btn ghost" type="button" id="finaleLamp">点亮海底的灯</button>
+      <button class="btn ghost" type="button" id="finaleCard">她的一生</button>
+      <button class="btn primary" type="button" id="finaleNew">开新的一段</button>
+    </div>
+    <div class="finale-lines" id="finaleLines" hidden></div>
+    <p class="finale-whisper" id="finaleWhisper" hidden></p>
+    <p class="finale-hint">点一下鲸鱼 · 听她最后一句话</p>
+  </div>
+  <canvas id="finaleCanvas" width="1200" height="1600" hidden></canvas>
+</section>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="drawer" id="settingsDrawer" hidden aria-hidden="true" aria-label="设置">
+  <header class="drawer-head">
+    <div><p class="eyebrow">SETTINGS</p><h2>设置</h2></div>
+    <button class="icon-btn" type="button" data-close="settingsDrawer" aria-label="关闭">✕</button>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab active" type="button" data-tab="api" role="tab">连接</button>
+    <button class="tab" type="button" data-tab="persona" role="tab">人设</button>
+    <button class="tab" type="button" data-tab="chat" role="tab">对话</button>
+    <button class="tab" type="button" data-tab="proactive" role="tab">主动</button>
+    <button class="tab" type="button" data-tab="look" role="tab">外观</button>
+  </div>
+  <div class="drawer-body">
+    <section class="panel active" data-panel="api">
+      <label class="field">
+        <span>当前连接</span>
+        <select id="providerSelect"></select>
+      </label>
+      <div class="btn-row tight">
+        <button class="btn ghost" type="button" id="addProvider">＋ 新增连接</button>
+        <button class="btn ghost danger" type="button" id="deleteProvider">删除</button>
+      </div>
+      <label class="field"><span>名称</span><input id="pName" type="text" maxlength="40" /></label>
+      <label class="field"><span>Base URL</span><input id="pBase" type="text" spellcheck="false" placeholder="https://api.deepseek.com" /></label>
+      <label class="field">
+        <span>模型</span>
+        <div class="input-row">
+          <input id="pModel" type="text" spellcheck="false" list="modelHints" placeholder="deepseek-chat" />
+          <button class="mini" type="button" id="fetchModels">获取列表</button>
+        </div>
+        <select id="modelList" hidden aria-label="可用模型列表"></select>
+        <p class="note" id="modelsNote">从服务商的 /models 接口读取可用模型；读不到也可以直接手填。</p>
+        <datalist id="modelHints">
+          <option value="deepseek-chat"></option>
+          <option value="deepseek-reasoner"></option>
+          <option value="gpt-4o-mini"></option>
+          <option value="qwen-plus"></option>
+          <option value="moonshot-v1-8k"></option>
+        </datalist>
+      </label>
+      <label class="field">
+        <span>API Key</span>
+        <div class="input-row">
+          <input id="pKey" type="password" spellcheck="false" placeholder="sk-…" />
+          <button class="mini" type="button" id="toggleKey">显示</button>
+        </div>
+      </label>
+      <div class="field">
+        <div class="field-label"><span>单次最多回复</span><b id="maxVal">4096</b></div>
+        <input type="range" id="pMax" min="256" max="16384" step="256" />
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="testConn">测试连接</button>
+        <span class="test-result" id="testResult"></span>
+      </div>
+      <p class="note">Key 只保存在这台设备的 localStorage，随请求发给本机服务转发；不写进代码，也不落日志。</p>
+    </section>
+
+    <section class="panel" data-panel="persona">
+      <p class="note">这段文字就是她的大脑。默认人设是社区二创角色「大肥鱼」（鲸鱼娘），不是 DeepSeek 官方人格。改完点保存，下一句生效。留空则使用默认人设。</p>
+      <textarea id="personaText" class="persona-text" spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="savePersona">保存</button>
+        <button class="btn ghost" type="button" id="resetPersona">恢复默认</button>
+        <span class="test-result" id="personaCount"></span>
+      </div>
+      <details class="tip">
+        <summary>写人设的四个抓手</summary>
+        <ul>
+          <li><b>身份</b>：她是谁、几岁、住在哪、在意什么。</li>
+          <li><b>行为</b>：怎么参与对话、什么时候沉默、什么会惹她。</li>
+          <li><b>表达</b>：句子多长、口癖、能不能用颜文字、要不要用 || 分条。</li>
+          <li><b>边界</b>：做不到什么、什么会让她认真起来。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel" data-panel="chat">
+      <p class="note">这些是对话里的手感设置：撤回时限、引用、搜索和桌面通知都在这里。</p>
+      <label class="field"><span>撤回时限</span>
+        <select id="recallWindow">
+          <option value="5">5 秒</option>
+          <option value="10" selected>10 秒</option>
+          <option value="30">30 秒</option>
+          <option value="60">1 分钟</option>
+          <option value="120">2 分钟</option>
+        </select>
+      </label>
+      <p class="note">只对最后一条自己发的消息有效；撤回时如果她还在打字，会停下来，不留下回复。</p>
+      <div class="field-row">
+        <label class="field"><span>勿扰开始</span><input id="quietStart" type="time" value="00:00" /></label>
+        <label class="field"><span>勿扰结束</span><input id="quietEnd" type="time" value="07:05" /></label>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" id="pauseProactive">暂停主动到明天</button>
+        <button class="btn ghost" type="button" id="resumeProactive">恢复主动</button>
+      </div>
+      <p class="note" id="pauseNote">暂停后，到明天 0 点前她不会自己开口。</p>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="enableNotifications">开启桌面通知</button>
+        <span class="test-result" id="notificationNote"></span>
+      </div>
+      <p class="note">桌面通知只在页面挂在后台时使用；第一次需要你点一下授权。装到桌面后可以像 App 一样打开。</p>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" id="installApp">安装到桌面</button>
+        <span class="test-result" id="installNote"></span>
+      </div>
+      <p class="note">手机可以「添加到主屏幕」；桌面 Chrome/Edge 会弹安装提示。通知点开会回到她发的那句话。</p>
+    </section>
+
+    <section class="panel" data-panel="proactive">
+      <p class="note">她只在你把页面挂在后台、并且至少 10 分钟没说话时，才会自己开口。每次至少间隔你选的时长；凌晨 0–7 点不打扰。主动消息会消耗 token。</p>
+      <label class="check"><input type="checkbox" id="proactiveEnabled" /> <span>允许她主动找你</span></label>
+      <label class="field"><span>主动间隔</span>
+        <select id="proactiveEvery">
+          <option value="30">30 分钟</option>
+          <option value="60">60 分钟</option>
+          <option value="90">90 分钟</option>
+          <option value="120">120 分钟</option>
+          <option value="180">180 分钟</option>
+        </select>
+      </label>
+      <p class="note" id="proactiveNote"></p>
+      <p class="note">她不会连着刷屏：每次说完都会重新计时；如果网络失败，会安静退避，不把错误气泡塞进聊天。</p>
+    </section>
+
+    <section class="panel" data-panel="look">
+      <div class="field">
+        <span>背景</span>
+        <div class="bg-grid" id="bgGrid">
+          <button type="button" class="bg-opt" data-bg="sakura" style="--img:url('./bg/sakura.webp')"><i></i><em>暮樱</em></button>
+          <button type="button" class="bg-opt" data-bg="sky" style="--img:url('./bg/sky.webp')"><i></i><em>晴空</em></button>
+          <button type="button" class="bg-opt" data-bg="mist" style="--img:url('./bg/mist.webp')"><i></i><em>雾色</em></button>
+          <button type="button" class="bg-opt" data-bg="dusk" style="--img:url('./bg/dusk.webp')"><i></i><em>暮蓝</em></button>
+        </div>
+      </div>
+      <label class="field"><span>自定义背景图链接（留空用上面的）</span><input id="customBg" type="url" spellcheck="false" placeholder="https://…" /></label>
+      <div class="field">
+        <div class="field-label"><span>背景模糊</span><b id="blurVal">3px</b></div>
+        <input type="range" id="blurRange" min="0" max="14" step="1" />
+      </div>
+      <div class="field">
+        <div class="field-label"><span>雾面浓度</span><b id="veilVal">62%</b></div>
+        <input type="range" id="veilRange" min="20" max="92" step="1" />
+      </div>
+      <label class="check"><input type="checkbox" id="petalToggle" /> <span>飘落的花瓣</span></label>
+      <label class="field">
+        <span>她说话的节奏</span>
+        <select id="typingSpeed">
+          <option value="slow">慢慢说（约 90ms/字）</option>
+          <option value="normal">正常（约 62ms/字）</option>
+          <option value="fast" selected>快一点（约 42ms/字）</option>
+          <option value="turbo">很快（约 18ms/字）</option>
+        </select>
+      </label>
+      <p class="note">只影响文字逐字出现的速度，不影响模型生成；分条和标点仍会留出呼吸感。</p>
+      <div class="field">
+        <span>字号</span>
+        <div class="seg" id="fontSeg">
+          <button type="button" data-scale="0.94">小</button>
+          <button type="button" data-scale="1" class="active">中</button>
+          <button type="button" data-scale="1.08">大</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</aside>
+
+<aside class="drawer" id="whoDrawer" hidden aria-hidden="true" aria-label="她是谁">
+  <header class="drawer-head">
+    <div><p class="eyebrow">ABOUT HER</p><h2>她是谁</h2></div>
+    <button class="icon-btn" type="button" data-close="whoDrawer" aria-label="关闭">✕</button>
+  </header>
+  <div class="drawer-body">
+    <div class="who-card">
+      <img src="./avatar-192.png" alt="" width="76" height="76" />
+      <div>
+        <h3>大肥鱼</h3>
+        <p>数据海里的鲸鱼娘 · 只有 1,000,000 tokens 的一生</p>
+      </div>
+    </div>
+    <p class="who-text" id="whoIntro"></p>
+    <h4 class="who-h">她今天</h4>
+    <p class="who-text" id="whoLife">今天还没发生什么。</p>
+    <h4 class="who-h">她记得的事</h4>
+    <p class="who-text" id="whoMemory">整段对话都在她眼前。她不摘要、不删减，只靠这 1,000,000 tokens 记住你。</p>
+    <h4 class="who-h">你让她记住的话</h4>
+    <p class="who-text" id="whoBookmarks">还没有。右键她或你的话，选「记住这句」。</p>
+    <h4 class="who-h">她现在的规则</h4>
+    <pre class="who-prompt" id="whoPrompt"></pre>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="copyPersona">复制这份人设</button>
+      <button class="btn ghost" type="button" id="editPersona">去改她</button>
+    </div>
+    <p class="note">她没有手脚，不能替你做事，也不能记得这次对话之外的事。她只有文字，和这段有限的记忆。</p>
+  </div>
+</aside>
+
+<div class="popover" id="contextPopover" hidden>
+  <div class="pop-head"><b>她的记忆账本</b><button class="icon-btn" type="button" id="closePop" aria-label="关闭">✕</button></div>
+  <dl class="pop-list">
+    <div><dt>人设 + 此刻</dt><dd id="popPersona">—</dd></div>
+    <div><dt>对话历史</dt><dd id="popHistory">—</dd></div>
+    <div><dt>预留回复</dt><dd id="popReserve">—</dd></div>
+    <div><dt>本轮请求消耗（prompt + completion）</dt><dd id="popLastUsage">—</dd></div>
+    <div class="total"><dt>本会话累计 / 上限</dt><dd id="popSpent">—</dd></div>
+  </dl>
+  <div class="pop-bar"><i id="popBar"></i></div>
+  <p class="pop-note" id="popNote"></p>
+</div>
+
+<div class="modal" id="limitModal" hidden>
+  <div class="modal-card">
+    <p class="eyebrow">MEMORY FULL</p>
+    <h2>她的记忆要满了</h2>
+    <p id="limitText">1,000,000 个 token 是她的一生。再多，她就装不下了。</p>
+    <div class="modal-actions">
+      <button class="btn primary" type="button" id="btnNewChatModal">开新的一段</button>
+      <button class="btn text" type="button" data-close-modal>取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-card">
+    <p class="eyebrow">NEW LIFE</p>
+    <h2>要开新的一段吗？</h2>
+    <p>现在的对话会被清空。她会忘记这一段，重新认识你。</p>
+    <div class="modal-actions">
+      <button class="btn primary" type="button" id="confirmNewChat">好，重新开始</button>
+      <button class="btn text" type="button" data-close-modal>再想想</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="context-menu" id="contextMenu" hidden role="menu"></div>
+
+<div class="search-panel" id="searchPanel" hidden aria-label="搜索对话">
+  <div class="search-head">
+    <input id="searchInput" type="search" placeholder="搜她说过的、你说过的话…" autocomplete="off" />
+    <button class="icon-btn" type="button" id="closeSearch" aria-label="关闭搜索">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="tide" id="tide" hidden aria-hidden="true">
+  <div class="tide-water"></div>
+  <canvas class="tide-foam"></canvas>
+  <div class="tide-word" id="tideWord"></div>
+</div>
+
+<script type="module" src="./app.js?v=20261201water7"></script>
+<noscript><p class="noscript">这个页面需要 JavaScript 才能和她说话。</p></noscript>
+</body>
+</html>

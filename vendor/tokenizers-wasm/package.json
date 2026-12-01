@@ -1,0 +1,44 @@
+{
+  "name": "tokenizers-wasm",
+  "type": "module",
+  "collaborators": [
+    "Simon Brandeis <simon@huggingface.co>"
+  ],
+  "description": "WebAssembly bindings to the Hugging Face tokenizers library, for fast tokenization in the browser.",
+  "version": "1.0.0-rc.3",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huggingface/tokenizers"
+  },
+  "files": [
+    "tokenizers_wasm_bg.wasm",
+    "tokenizers_wasm.js",
+    "tokenizers_wasm.d.ts",
+    "index.js",
+    "node.js",
+    "index.d.ts"
+  ],
+  "main": "index.js",
+  "homepage": "https://github.com/huggingface/tokenizers/tree/main/bindings/wasm",
+  "types": "index.d.ts",
+  "sideEffects": [
+    "./snippets/*",
+    "./index.js",
+    "./node.js"
+  ],
+  "keywords": [
+    "tokenizer",
+    "huggingface",
+    "wasm",
+    "browser",
+    "BPE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "node": "./node.js",
+      "default": "./index.js"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "she-life",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "她没有完整的一生 —— 一个只有 1,000,000 tokens 的纯文字聊天页",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
