@@ -1,4 +1,4 @@
-const CACHE = 'she-life-v71';
+const CACHE = 'she-life-v72';
 const SHELL = ['./', './index.html', './style.css?v=20261201water7b', './style.css', './app.js', './app.js?v=20261201water7', './shared/tokens.mjs', './shared/persona.mjs', './shared/no-code.mjs', './shared/emoji.mjs',
   './shared/params.mjs',
   './shared/slang.mjs',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
       try {
         const res = await Promise.race([
           fetch(req),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('nav timeout')), 4000)),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('nav timeout')), 12000)),
         ]);
         if (res.ok) caches.open(CACHE).then((cache) => cache.put(req, res.clone()));
         return res;
