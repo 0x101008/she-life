@@ -24,10 +24,6 @@ npm start
 DEEPSEEK_API_KEY=sk-... npm start
 ```
 
-## 公网
-
-应用本身不负责 TLS，也**不要**把 5173 直接映射到公网。正确做法是在前面放一层 HTTPS 反向代理（nginx/Caddy 等），由它把请求转到 `127.0.0.1:5173`。反向代理、访问控制、限流和证书都属于部署层，不放在这个仓库里。
-
 ## 角色与素材
 
 「大肥鱼」是社区二创角色，参考 [Kaalia0912/dsh-whale-musume-persona](https://github.com/Kaalia0912/dsh-whale-musume-persona)（MIT）与 @dafeifish 的设定，**不是 DeepSeek 官方人格**。
