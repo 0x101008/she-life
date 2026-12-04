@@ -1,10 +1,11 @@
-const CACHE = 'she-life-v72';
+const CACHE = 'she-life-v73';
 const SHELL = ['./', './index.html', './style.css?v=20261201water7b', './style.css', './app.js', './app.js?v=20261201water7', './shared/tokens.mjs', './shared/persona.mjs', './shared/no-code.mjs', './shared/emoji.mjs',
   './shared/params.mjs',
   './shared/slang.mjs',
   './shared/water.mjs?v=20261201water7',
   './shared/water-shape.mjs?v=20261201water7',
-  './avatar-192.png', './avatar-512.png', './manifest.webmanifest', './bg/sakura.webp', './bg/water-surface.webp'];
+  './avatar-192.png', './avatar-512.png', './manifest.webmanifest', './bg/sakura.webp', './bg/water-surface.webp',
+  './bg/dusk.webp', './bg/mist.webp', './bg/sky.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

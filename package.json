@@ -5,9 +5,15 @@
   "type": "module",
   "description": "她没有完整的一生 —— 一个只有 1,000,000 tokens 的纯文字聊天页",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "lint": "eslint .",
+    "build": "node scripts/build.mjs",
+    "check": "npm run lint && npm run build"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.4"
   }
 }
