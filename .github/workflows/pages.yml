@@ -26,6 +26,8 @@ jobs:
         run: |
           mkdir -p _site
           cp -r public/. _site/
+          # app.js 用 './shared/xxx.mjs' 引用仓库根目录的 shared/，静态站把两者拼在同一个根上
+          cp -r shared _site/shared
           touch _site/.nojekyll
           node scripts/build.mjs
       - uses: actions/configure-pages@v5
