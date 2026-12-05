@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-build:
+    name: Lint + Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: 安装依赖
+        run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: 构建（校验 Service Worker 预缓存清单）
+        run: npm run build
+      - name: 语法检查服务端
+        run: |
+          for f in server.mjs server-slang.mjs server-tokenizer.mjs; do node --check "$f"; done

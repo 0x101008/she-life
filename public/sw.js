@@ -1,5 +1,5 @@
-const CACHE = 'she-life-v73';
-const SHELL = ['./', './index.html', './style.css?v=20261201water7b', './style.css', './app.js', './app.js?v=20261201water7', './shared/tokens.mjs', './shared/persona.mjs', './shared/no-code.mjs', './shared/emoji.mjs',
+const CACHE = 'she-life-v74';
+const SHELL = ['./', './index.html', './api-static.mjs?v=static1', './api-static.mjs', './style.css?v=20261201water7b', './style.css', './app.js', './app.js?v=20261201water7', './shared/tokens.mjs', './shared/persona.mjs', './shared/no-code.mjs', './shared/emoji.mjs',
   './shared/params.mjs',
   './shared/slang.mjs',
   './shared/water.mjs?v=20261201water7',
